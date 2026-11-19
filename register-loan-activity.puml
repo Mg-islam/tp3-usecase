@@ -1,0 +1,27 @@
+@startuml
+|Librarian|
+start
+:Enter the member's card number;
+|System|
+:Display the member record;
+:Check borrowing rights;
+if (rights OK?) then (yes)
+else (no)
+  :Display "rights refused" (3a);
+  stop
+endif
+|Librarian|
+repeat
+  :Scan the copy;
+  |System|
+  if (copy reserved for another member?) then (yes)
+    :Refuse the copy (5a);
+  else (no)
+    :Register the loan;
+  endif
+  |Librarian|
+repeat while (another copy?) is (yes) not (no)
+|System|
+:Print the loan receipt;
+stop
+@enduml
