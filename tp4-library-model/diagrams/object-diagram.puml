@@ -1,0 +1,58 @@
+@startuml object-diagram
+skinparam classAttributeIconSize 0
+hide circle
+
+object "b : Book" as b {
+  isbn = "978-0-00-000001-1"
+  title = "Software Engineering"
+  year = 2016
+}
+object "a1 : Author" as a1 {
+  name = "First author"
+}
+object "a2 : Author" as a2 {
+  name = "Second author"
+}
+object "c1 : Copy" as c1 {
+  inventoryNumber = "C-001"
+  status = BORROWED
+}
+object "c2 : Copy" as c2 {
+  inventoryNumber = "C-002"
+  status = BORROWED
+}
+object "s : StudentMember" as s {
+  memberNumber = "M-01"
+  name = "Student 1"
+  level = "L3"
+}
+object "t : TeacherMember" as t {
+  memberNumber = "T-01"
+  name = "Teacher 1"
+  department = "CS"
+}
+object "l1 : Loan" as l1 {
+  loanDate = 2026-10-01
+  dueDate = 2026-10-15
+  returnDate = null
+}
+object "l2 : Loan" as l2 {
+  loanDate = 2026-10-01
+  dueDate = 2026-10-15
+  returnDate = null
+}
+object "r : Reservation" as r {
+  date = 2026-10-02
+}
+
+b -- a1
+b -- a2
+b -- c1
+b -- c2
+s -- l1
+s -- l2
+l1 -- c1
+l2 -- c2
+t -- r
+r -- b
+@enduml
